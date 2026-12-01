@@ -8,6 +8,8 @@ import { ProjectList, StatusChip } from "@/components/portfolio/ProjectCard";
 import { getShowcase } from "@/lib/showcase";
 import { capabilities, featuredCase, principles } from "@/data/impact";
 import { socials } from "@/data/socials";
+import { ExperiencePanel } from "@/components/portfolio/ExperiencePanel";
+import { education, experience } from "@/data/experience";
 
 // the projects come from the database: render on every request so a seed shows without a redeploy
 export const dynamic = "force-dynamic";
@@ -58,6 +60,8 @@ export default async function Home() {
           );
         })}
       </div>
+
+      <ExperiencePanel />
     </div>
   );
 
@@ -165,5 +169,22 @@ export default async function Home() {
     </>
   );
 
-  return <SplitLayout left={LeftPanel} right={RightPanel} />;
+  // who this site is about, for search engines; built only from data already on the page
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Naufal Muhamad Adzkia",
+    jobTitle: experience[0].title,
+    worksFor: { "@type": "Organization", name: experience[0].company },
+    alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+    url: "https://porto-naufalmaa.vercel.app",
+    sameAs: socials.filter((s) => s.url.startsWith("https://")).map((s) => s.url),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <SplitLayout left={LeftPanel} right={RightPanel} stickyLeft={false} />
+    </>
+  );
 }

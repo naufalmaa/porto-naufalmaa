@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, Briefcase, Calendar } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { geoscienceData } from "@/data/geoscience";
@@ -38,34 +38,6 @@ const domainDecisions = [
   },
 ];
 
-const timelineEvents = [
-  {
-    year: "2023 to present",
-    role: "Data Scientist & Analyst",
-    company: "Waviv Technologies",
-    summary:
-      "Embedded with Indonesia's upstream oil and gas: SKK Migas for exploration oversight, and PHE OSES for offshore production and HSE. I lead products end to end, from the data model to the model in use.",
-    highlights: [
-      "Early warning of offshore well failures from 11.4M daily records (LightGBM, time split, calibrated), piloted with PHE OSES.",
-      "Geosurvai for SKK Migas: surveys, permits, seismic parameters, and costs in one PPDM 3.9 database, with an assistant that answers 43 of 45 evaluation questions.",
-      "SafeView for the PHE OSES HSE team: AI pre-scoring of contractor safety evidence, in daily production use.",
-      "Python pipelines from daily Excel reports into a PostgreSQL datamart covering about 1,000 wells and 100 platforms.",
-    ],
-    technologies: ["Python", "LightGBM", "SQL", "PostgreSQL / PostGIS", "PPDM 3.9", "Docker", "Fastify", "React"],
-  },
-  {
-    year: "2021 to 2023",
-    role: "Research Analyst & Site Manager",
-    company: "LAPI ITB",
-    summary: "Environmental and hydrogeological investigations for government and energy-sector clients.",
-    highlights: [
-      "Led a field team of about ten, including the drilling crew: shallow core logging, soil and groundwater sampling.",
-      "Managed lab results with QA/QC and traceability, and modelled the spread of hydrocarbon contamination.",
-      "Produced geological and hydrogeological maps and reports in QGIS and ArcGIS.",
-    ],
-    technologies: ["QGIS", "ArcGIS", "Petrel", "Global Mapper", "Excel", "QA/QC"],
-  },
-];
 
 export default async function GeosciencePage() {
   const items = await getShowcase("geoscience");
@@ -97,6 +69,9 @@ export default async function GeosciencePage() {
             Today that shows up in the data work: in how a failure is labelled, which units can be added, and which
             numbers a model is allowed to claim.
           </p>
+          <Link href="/#experience" className="inline-flex items-center gap-1.5 text-primary hover:underline underline-offset-4">
+            Full experience on the home page <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </div>
@@ -131,48 +106,6 @@ export default async function GeosciencePage() {
           Case studies, read as a geoscientist
         </h2>
         <ProjectList items={items} empty="No projects found for this domain yet." />
-      </section>
-
-      <section aria-labelledby="exp-heading">
-        <h2 id="exp-heading" className="text-2xl font-bold tracking-tight mb-8">
-          Experience
-        </h2>
-        <div className="max-w-3xl border-l border-border/50 ml-4 md:ml-0 pl-6 md:pl-8 space-y-10">
-          {timelineEvents.map((event) => (
-            <div key={event.company} className="relative">
-              <span className="absolute -left-[31px] md:-left-[39px] top-6 h-3.5 w-3.5 rounded-full border-2 border-primary bg-background" />
-              <div className="space-y-4 rounded-xl border border-border/60 bg-card/40 p-6">
-                <div className="flex flex-col gap-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {event.year}
-                  </span>
-                  <h3 className="text-xl font-bold tracking-tight">{event.role}</h3>
-                  <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                    <Briefcase className="h-4 w-4 shrink-0 text-primary/70" />
-                    <span>{event.company}</span>
-                  </div>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{event.summary}</p>
-                <ul className="space-y-2">
-                  {event.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/80" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1.5 border-t border-border/40 pt-3">
-                  {event.technologies.map((tech) => (
-                    <Badge key={tech} variant="secondary" className="text-xs font-normal">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
     </>
   );

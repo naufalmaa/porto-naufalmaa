@@ -130,3 +130,18 @@ Panduan: `docs/portfolio-improvement/Portfolio_Website_Improvement_Guide.md` (ri
 - [ ] Bio dan pin repo GitHub
 - [ ] Update "Now learning" tiap langkah roadmap selesai (`src/app/beyond-work/page.tsx`)
 - [ ] Opsional: daftar isi artikel tidak tampil dua kali di desktop
+
+---
+
+# TASKS — Experience di Home
+
+Usulan: https://claude.ai/artifact/MV5g5c1kZT2QoADMzG9EcM
+
+- [x] Isi dikumpulkan dari CV di `public/asset/resume/` (LinkedIn menolak dibaca otomatis)
+- [x] Usulan dan preview kolom profil
+- [x] Jawaban Naufal: isi dari PDF LinkedIn, tanpa IPK, tanpa tautan sertifikat, highlight tertutup
+- [x] `src/data/experience.ts` (dari PDF LinkedIn 2026-12-01) dan `src/components/portfolio/ExperiencePanel.tsx`
+- [x] Home: kolom kiri tidak sticky, Experience, Education, Certifications, publikasi, penghargaan, bahasa, JSON-LD `Person`
+- [x] Geoscience: bagian Experience dihapus, tautan ke `/#experience`
+- [x] Type-check lolos; render lokal desktop dan 400 px tanpa scroll horizontal dan tanpa error baru
+- [ ] Izin commit dan push ke `master`, lalu cek halaman live
