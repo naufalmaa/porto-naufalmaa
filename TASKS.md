@@ -21,15 +21,15 @@ Pelacak pekerjaan untuk halaman proyek Geosurvai. Aturan kerja:
 
 ## Berikutnya
 
-- [ ] Push 1 ke `master` (kode, aset baru, artikel v3) dan tunggu deploy Vercel
-- [ ] `pnpm seed:geosurvai` ke database produksi (backup baris lama otomatis di `.archive/backups/`)
-- [ ] Cek halaman live: beranda, daftar proyek, `/projects/geosurvai`, preview link
-- [ ] Push 2: hapus 10 gambar PNG lama dari `public/asset/projects/geosurvai/`
+- [x] Push 1 ke `master` (f401dd8) dan deploy Vercel
+- [x] `pnpm seed:geosurvai` ke database produksi
+- [x] Halaman live menampilkan judul dan artikel baru
+- [x] Push 2: hapus 20 gambar PNG lama dari `public/asset/projects/geosurvai/` (tidak dipakai artikel live)
 
 ## Catatan
 
 - Bagian Impact di `src/data/impact.ts` diimpor di beranda tetapi belum ditampilkan di halaman mana pun.
-- `public/asset/projects/geoporto/` masih memuat `Presentation1.pptx` dan folder `raw` yang bisa diunduh langsung.
+- `public/asset/projects/geoporto/` masih memuat `Presentation1.pptx` dan folder `raw`; dibiarkan sampai GeoPorto versi baru.
 - Markup artikel (marker `[VIDEO: ...]`, `[CAROUSEL: ...]`, blok ` ```flow `, dst.) dijelaskan di komentar `src/lib/article.ts`. Cek artikel tanpa database: `pnpm check:article`.
 
 ---
