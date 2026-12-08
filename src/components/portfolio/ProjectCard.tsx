@@ -10,12 +10,17 @@ const statusTone: Record<string, string> = {
   Research: "border-violet-500/40 text-violet-700 dark:text-violet-300",
 };
 
-export function StatusChip({ status }: { status?: string }) {
+export function StatusChip({ status }: { status?: string | string[] }) {
   if (!status) return null;
+  const list = Array.isArray(status) ? status : [status];
   return (
-    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium", statusTone[status])}>
-      {status}
-    </span>
+    <>
+      {list.map((s) => (
+        <span key={s} className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium", statusTone[s])}>
+          {s}
+        </span>
+      ))}
+    </>
   );
 }
 

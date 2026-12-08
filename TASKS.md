@@ -144,4 +144,46 @@ Usulan: https://claude.ai/artifact/MV5g5c1kZT2QoADMzG9EcM
 - [x] Home: kolom kiri tidak sticky, Experience, Education, Certifications, publikasi, penghargaan, bahasa, JSON-LD `Person`
 - [x] Geoscience: bagian Experience dihapus, tautan ke `/#experience`
 - [x] Type-check lolos; render lokal desktop dan 400 px tanpa scroll horizontal dan tanpa error baru
-- [ ] Izin commit dan push ke `master`, lalu cek halaman live
+- [x] Izin commit dan push ke `master`, lalu cek halaman live
+
+## Proposal desain dan copy (2026-12-01)
+
+- [x] Review desain (ui-ux-pro-max, frontend-design) dan copy (copywriting), proposal di Claude Doc
+- [ ] Fase 1: font (Times New Roman karena `--font-sans` sirkular), tab di HP, Experience setelah karya di HP, chevron highlight
+- [ ] Fase 2: identitas visual (font, palet batimetri, motif kontur, label sentence case, kartu jadi baris)
+- [ ] Fase 3: copy sesuai opsi yang dipilih
+
+---
+
+# TASKS — Case study AMIGA Robot Admin di portofolio
+
+Source (hanya referensi): `D:\Naufal\Personal\Own Project\belajar\main-alkademi\hackathon-main\AMIGA-ADMIN-ROBOT-TIM11-` (kode tidak diubah). Screenshot dan video dari DB demo lokal `amiga_portfolio_demo` (`seed.py`: PT Klien Alpha/Beta, invoice fiktif dari `samples/invoices`, `samples/pajak`, `samples/dss_sintetis`). **Jangan pakai `samples/test_case_amiga/`** (voucher contoh owner, kemungkinan dokumen asli). Rencana: https://claude.ai/artifact/6dWwUZ2wJtmweWbFAXBxtB
+
+Keputusan Naufal (2026-12-08):
+- Judul "AMIGA Robot Admin: From Hackathon Win to a Finance Team's Daily Tool".
+- Peran: Naufal membangun aplikasi end to end; disebut "Lead AI & Full-stack Engineer". Mr. Ishak, Mr. Ali, Mr. Suryaman disebut sebagai rekan tim untuk brainstorming dan menentukan alur.
+- AMIGA boleh disebut. Juara: keterangan dari sertifikat Alkademi (Juara Hackathon Final Project, Pelatihan Fase 3: Project Based Learning 2026, 12–16 Okt 2026, Bandung), ditulis 1st of 12 teams.
+- Status "Hackathon" dan "In production" (dipakai AMIGA sehari-hari). Angka: target PRD, disebut sebagai target.
+- Repo publik tidak perlu ditangani sekarang. Tab Data & AI saja, tetap di beranda paling bawah. Daftar sertifikasi tidak diubah.
+
+## Selesai
+
+- [x] Review repo AMIGA, riset web MAIN dan AMIGA, rencana + 8 pertanyaan terbuka (dijawab Naufal)
+- [x] DB demo `amiga_portfolio_demo` (terpisah dari DB dev), 19 pengajuan fiktif dibaca AI (OpenAI), 12 voucher, satu kasus SoD; tanggal disebar 3 minggu untuk grafik tren
+- [x] Capture: 13 screenshot WebP 1600x1000, video tur 37 detik (MP4, 760 KB), `cover.webp`, `og.jpg`, poster; folder aset 2,1 MB; scan nama asli 0 temuan
+- [x] Artikel `public/asset/article/amiga-v1.md`, `src/scripts/seed-amiga.ts` + `pnpm seed:amiga` (priority 90, tag data-ai)
+- [x] `showcase.ts`: AMIGA jadi case study (beranda paling bawah, tab Data & AI, tanpa Beyond Work); status bisa lebih dari satu (`StatusChip` menampilkan beberapa chip)
+- [x] `pnpm check:article` dan type-check lolos; render lokal (DB `porto_preview`) beranda, Data & AI, artikel desktop dan ponsel: tanpa error, gambar dan video termuat
+
+## Berikutnya
+
+- [ ] Review Naufal
+- [ ] Commit dan push ke `master` (tanya dulu), deploy Vercel
+- [ ] `pnpm seed:amiga` ke database produksi (tanya dulu), cek halaman live
+
+## Catatan
+
+- Repo AMIGA di GitHub (halvrenvaire) publik dan memuat `samples/test_case_amiga/`; Naufal memutuskan dibiarkan dulu. Case study tidak menautkan GitHub.
+- Demo EC2 di README akan dimatikan; tidak ada tautan demo live.
+- Sertifikat AWS Certified AI Practitioner terbit 27 Okt 2026, berlaku sampai 27 Okt 2029.
+- Script capture (Playwright + Chrome) dan data demo ada di scratchpad sesi, bukan di repo.

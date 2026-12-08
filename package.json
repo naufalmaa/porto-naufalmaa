@@ -12,6 +12,7 @@
     "seed:geosurvai": "tsx src/scripts/seed-geosurvai.ts",
     "seed:proview": "tsx src/scripts/seed-proview.ts",
     "seed:safeview": "tsx src/scripts/seed-safeview.ts",
+    "seed:amiga": "tsx src/scripts/seed-amiga.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

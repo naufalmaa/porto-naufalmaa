@@ -9,7 +9,7 @@ export interface ShowcaseItem {
   external: boolean;
   linkLabel?: string;
   coverImage?: string | null;
-  status?: ProjectStatus;
+  status?: ProjectStatus | ProjectStatus[];
   role?: string;
   result?: string;
   period?: string;

@@ -23,7 +23,7 @@ export interface ExternalItem {
 export interface ShowcaseEntry {
   slug: string; // project slug in the database, or a local id for external items
   order: number;
-  status: ProjectStatus;
+  status: ProjectStatus | ProjectStatus[]; // several when a project moved on, e.g. a hackathon now in production
   role: string;
   result: string;
   lenses: Partial<Record<Lens, LensCopy | true>>;
@@ -105,17 +105,16 @@ export const showcase: ShowcaseEntry[] = [
   {
     slug: "amiga-robot-admin",
     order: 5,
-    status: "Hackathon",
-    role: "Team member: tax rules, multi-invoice PDFs, user guide",
-    result: "AI only reads the invoice; rules check it; a finance reviewer approves",
-    lenses: { "beyond-work": true },
-    external: {
-      title: "AMIGA Robot Admin",
-      summary:
-        "Turns vendor invoices into payment vouchers. The AI reads the PDF, the system checks totals, completeness, and duplicates, and a finance reviewer approves. Includes an assistant over the finance SOP and a Telegram bot.",
-      href: "https://github.com/halvrenvaire/AMIGA-ADMIN-ROBOT-TIM11-",
-      linkLabel: "Code on GitHub",
-      period: "MAIN Hackathon 2026, Team 11",
+    status: ["Hackathon", "In production"],
+    role: "Lead AI & full-stack engineer, Team 11",
+    result: "Won 1st of 12 teams at MAIN 2026, then handed over to AMIGA for daily use",
+    lenses: {
+      home: true,
+      "data-ai": {
+        blurb: "Invoices in, payment vouchers out: the AI only reads, rules check totals, duplicates, and accounts, and a finance reviewer approves.",
+        anchor: "rules",
+        anchorLabel: "Rules, roles, and the audit trail",
+      },
     },
   },
   {
