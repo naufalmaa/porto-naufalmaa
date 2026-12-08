@@ -177,9 +177,8 @@ Keputusan Naufal (2026-12-08):
 
 ## Berikutnya
 
-- [ ] Review Naufal
-- [ ] Commit dan push ke `master` (tanya dulu), deploy Vercel
-- [ ] `pnpm seed:amiga` ke database produksi (tanya dulu), cek halaman live
+- [x] Review Naufal; commit dan push ke `master` (90611c6), deploy Vercel
+- [x] `pnpm seed:amiga` ke database produksi, halaman live dicek: beranda, Data & AI, `/projects/amiga-robot-admin`; desktop dan ponsel tanpa error, gambar dan video termuat
 
 ## Catatan
 
